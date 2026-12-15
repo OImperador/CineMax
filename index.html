@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0d14">
+<title>CineBox — sua central de entretenimento</title>
+<meta name="description" content="Catálogo público de filmes e séries CineBox.">
+<style>
+:root{--bg:#090b12;--surface:#121725;--surface2:#1a2131;--line:#293247;--text:#f5f6fb;--muted:#9ba5ba;--purple:#9367ff;--purple2:#7048db;--green:#56d6a0;--red:#ff777f;--gold:#f4c86a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% -10%,#29204b 0,transparent 36%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}
+.wrap{width:min(1220px,92%);margin:auto}
+header{position:sticky;top:0;z-index:8;background:#090b12eF;border-bottom:1px solid #ffffff12;backdrop-filter:blur(16px)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.35rem;letter-spacing:-.8px;cursor:pointer}.brand-icon{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#b59aff,#7048db);box-shadow:0 8px 24px #8054ed55}.brand em{font-style:normal;color:#bda8ff}.nav-actions{display:flex;align-items:center;gap:10px}.nav-link{border:0;background:transparent;color:var(--muted);font-weight:700;padding:10px 12px;border-radius:9px}.nav-link.active,.nav-link:hover{background:#ffffff0c;color:white}
+.btn{border:0;border-radius:11px;padding:11px 16px;font-weight:800;color:white;background:linear-gradient(135deg,var(--purple),var(--purple2));box-shadow:0 8px 24px #8054ed30;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.ghost{background:#252d40;box-shadow:none;color:#e7e9f1}.btn.danger{background:#44242d;color:#ffb5ba;box-shadow:none}.btn.small{padding:8px 11px;font-size:.82rem}.icon-btn{border:1px solid var(--line);background:var(--surface2);color:#dce1ef;border-radius:10px;padding:9px 11px}
+main{padding:36px 0 70px}.view{display:none}.view.active{display:block}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:25px 0 30px}.eyebrow{color:#bba5ff;text-transform:uppercase;font-size:.72rem;letter-spacing:2px;font-weight:900}.hero h1{font-size:clamp(2rem,5vw,3.3rem);letter-spacing:-2px;line-height:1.08;margin:10px 0}.hero p{max-width:590px;color:var(--muted);line-height:1.65;margin:0}.hero-art{width:210px;height:150px;border-radius:22px;display:grid;place-items:center;font-size:4rem;background:linear-gradient(145deg,#35275e,#171d30);border:1px solid #ffffff12;box-shadow:0 20px 55px #0005;flex-shrink:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:4px 0 30px}.stat{background:linear-gradient(135deg,#171d2d,#111624);border:1px solid #ffffff0c;border-radius:14px;padding:16px 18px}.stat small{color:var(--muted);font-weight:650}.stat strong{display:block;font-size:1.65rem;margin-top:4px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:20px 0 18px}.search{position:relative;flex:1;min-width:210px}.search:before{content:"⌕";position:absolute;left:14px;top:7px;color:var(--muted);font-size:1.5rem}.search input{padding-left:42px;width:100%}
+input,select,textarea{background:#111725;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px;outline:none;width:100%}input:focus,select:focus,textarea:focus{border-color:#9875ff;box-shadow:0 0 0 3px #9367ff20}textarea{resize:vertical;min-height:85px}select{width:auto;min-width:135px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}.tab{border:0;background:transparent;color:var(--muted);padding:9px 14px;border-radius:9px;font-weight:800}.tab.active{background:#9367ff26;color:#d7caff}
+.section-heading{display:flex;align-items:center;justify-content:space-between;margin:26px 0 15px}.section-heading h2{font-size:1.15rem;margin:0}.section-heading span{font-size:.8rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:20px}.card{background:var(--surface);border:1px solid #ffffff0d;border-radius:15px;overflow:hidden;transition:.22s;min-width:0}.card:hover{transform:translateY(-5px);border-color:#9367ff77;box-shadow:0 15px 36px #0006}.poster{height:270px;position:relative;background:radial-gradient(circle at 50% 30%,#514078,#20283a 72%);overflow:hidden}.poster img{width:100%;height:100%;object-fit:cover;display:block}.poster-placeholder{position:absolute;inset:0;display:grid;place-items:center;font-size:3rem;color:#bca9ff}.poster:has(img[src]) .poster-placeholder{display:none}.pill{position:absolute;top:10px;left:10px;background:#090b12d9;border:1px solid #ffffff25;padding:5px 8px;border-radius:7px;font-size:.66rem;font-weight:900;letter-spacing:.6px}.card-body{padding:13px}.card h3{font-size:.98rem;margin:0 0 7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.meta{font-size:.78rem;color:var(--muted);display:flex;gap:8px;justify-content:space-between}.rating{color:var(--gold);white-space:nowrap}.card-actions{display:flex;gap:7px;margin-top:13px}.mini{flex:1;border:0;border-radius:8px;padding:8px;background:#252d40;color:#e3e7f2;font-weight:750;font-size:.78rem}.mini:hover{background:#343e56}.mini.remove{flex:0 0 36px;color:#ff9da4}
+.empty{grid-column:1/-1;padding:65px 20px;text-align:center;border:1px dashed var(--line);border-radius:16px;background:#ffffff04}.empty .emoji{font-size:2.7rem}.empty h2{margin:12px 0 6px}.empty p{color:var(--muted);margin:0 0 17px}
+.back{display:inline-flex;align-items:center;gap:8px;background:transparent;color:#c7b7ff;border:0;font-weight:800;padding:8px 0;margin-bottom:18px}.detail-hero{display:grid;grid-template-columns:230px 1fr;gap:28px;align-items:start}.detail-cover{height:340px;border-radius:17px;overflow:hidden;background:linear-gradient(145deg,#47356d,#1b2438);display:grid;place-items:center;font-size:4rem;border:1px solid #ffffff15}.detail-cover img{width:100%;height:100%;object-fit:cover}.detail-info h1{font-size:clamp(2rem,4vw,3rem);letter-spacing:-1.3px;margin:8px 0}.detail-info p{color:var(--muted);line-height:1.7;max-width:750px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chip{border:1px solid var(--line);background:#171e2d;padding:7px 10px;border-radius:8px;color:#d6dbea;font-size:.78rem}.detail-buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.trailer{margin-top:28px}.trailer h2,.seasons h2{font-size:1.2rem}.video-frame{width:100%;aspect-ratio:16/9;max-height:520px;background:#05070c;border:1px solid var(--line);border-radius:15px;overflow:hidden}.video-frame iframe,.video-frame video{width:100%;height:100%;border:0;display:block;background:#000}.trailer-empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+.seasons{margin-top:32px}.season-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.season-block{margin-top:14px;background:var(--surface);border:1px solid #ffffff10;border-radius:14px;overflow:hidden}.season-head{padding:15px 17px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#ffffff05}.season-head h3{margin:0;font-size:1rem}.episode-list{padding:4px 16px}.episode{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid #ffffff0d}.episode:last-child{border-bottom:0}.episode input{width:17px;height:17px;accent-color:var(--purple)}.episode-title{font-weight:750;font-size:.9rem}.episode-note{font-size:.76rem;color:var(--muted);margin-top:4px}.watched{color:var(--green);font-size:.75rem;font-weight:800}
+.overlay{position:fixed;inset:0;background:#03040adf;display:none;align-items:center;justify-content:center;padding:18px;z-index:20;backdrop-filter:blur(8px)}.overlay.show{display:flex}.modal{width:min(620px,100%);max-height:92vh;overflow:auto;background:#151b2a;border:1px solid #ffffff1c;border-radius:18px;padding:23px;box-shadow:0 25px 90px #000b}.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.modal-head h2{margin:0;font-size:1.3rem}.close{width:35px;height:35px;border:0;border-radius:9px;background:#293247;color:white;font-size:1.25rem}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:.81rem;color:#c8cede;font-weight:750}.hint{font-size:.74rem;color:var(--muted);line-height:1.5;margin:10px 0}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+footer{border-top:1px solid #ffffff12;color:#737e93;text-align:center;padding:22px 0;font-size:.8rem}
+@media(max-width:700px){.nav{height:auto;min-height:68px}.nav-link{display:none}.hero-art{display:none}.hero{padding-top:17px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:1.35rem}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.poster{height:225px}.detail-hero{grid-template-columns:115px 1fr;gap:15px}.detail-cover{height:175px;font-size:2.5rem}.detail-info h1{font-size:1.55rem}.detail-info p{font-size:.85rem}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.episode{grid-template-columns:24px 1fr auto}.episode .btn{font-size:.7rem;padding:7px}}
+@media(max-width:390px){.brand{font-size:1.1rem}.brand-icon{width:34px;height:34px}.nav .btn{padding:9px 10px;font-size:.8rem}.grid{gap:9px}.poster{height:195px}.card-body{padding:10px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand" id="homeBrand"><span class="brand-icon">▶</span> Cine<em>Box</em></div>
+  <div class="nav-actions">
+    <button class="nav-link active" id="navLibrary">Minha coleção</button>
+    <button class="nav-link" id="navSeries">Séries</button>
+    <button class="nav-link" id="historyBtn" hidden>Meu histórico</button>
+     <button class="btn ghost" id="accountBtn">Entrar / Criar conta</button>
+    <button class="btn" id="addBtn" hidden>＋ Adicionar</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="view active" id="libraryView">
+    <div class="hero"><div><div class="eyebrow">Sua central de entretenimento</div><h1>O que vamos assistir?</h1><p>Guarde seus filmes, organize suas séries, acompanhe episódios e tenha tudo em um só lugar.</p></div><div class="hero-art">🍿</div></div>
+    <div class="stats">
+      <div class="stat"><small>Na sua coleção</small><strong id="totalStat">0</strong></div>
+      <div class="stat"><small>Filmes</small><strong id="moviesStat">0</strong></div>
+      <div class="stat"><small>Séries</small><strong id="seriesStat">0</strong></div>
+    </div>
+    <div class="toolbar"><div class="search"><input id="searchInput" type="search" placeholder="Buscar título, gênero ou ano..."></div><select id="sortSelect"><option value="recent">Mais recentes</option><option value="az">Nome: A–Z</option><option value="year">Ano: recentes</option><option value="rating">Melhor nota</option></select></div>
+    <div class="tabs"><button class="tab active" data-filter="Todos">Tudo</button><button class="tab" data-filter="Filme">🎬 Filmes</button><button class="tab" data-filter="Série">📺 Séries</button></div>
+    <div class="section-heading"><h2 id="collectionHeading">Sua coleção</h2><span id="resultCount">0 títulos</span></div>
+    <section class="grid" id="catalog"></section>
+  </section>
+
+  <section class="view" id="detailView">
+    <button class="back" id="backBtn">← Voltar para coleção</button>
+    <div id="detailPage"></div>
+  </section>
+</main>
+<footer><div class="wrap">CineBox · Seus filmes e séries, organizados do seu jeito.</div></footer>
+
+<div class="overlay" id="titleOverlay"><div class="modal">
+  <div class="modal-head"><h2 id="titleModalHeading">Adicionar à coleção</h2><button class="close" data-close="titleOverlay">×</button></div>
+  <form id="titleForm">
+    <div class="form-grid">
+      <div class="field"><label for="itemType">Tipo *</label><select id="itemType"><option>Filme</option><option>Série</option></select></div>
+      <div class="field"><label for="itemName">Título *</label><input id="itemName" required maxlength="100" placeholder="Ex.: Interestelar"></div>
+      <div class="field"><label for="itemYear">Ano</label><input id="itemYear" type="number" min="1888" max="2100" placeholder="2025"></div>
+      <div class="field"><label for="itemGenre">Gênero</label><input id="itemGenre" maxlength="45" placeholder="Ação, drama..."></div>
+      <div class="field"><label for="itemRating">Sua nota (0–10)</label><input id="itemRating" type="number" min="0" max="10" step=".1" placeholder="9.0"></div>
+      <div class="field"><label for="itemPoster">Link da capa</label><input id="itemPoster" type="url" placeholder="https://..."></div>
+      <div class="field full"><label for="itemTrailer">Link do trailer (YouTube)</label><input id="itemTrailer" type="url" placeholder="https://www.youtube.com/watch?v=..."></div>
+      <div class="field full"><label for="itemVideoUrl">Link para assistir (MP4, WebM, HLS ou player incorporável)</label><input id="itemVideoUrl" type="url" placeholder="https://.../video.mp4 ou link de player"></div>
+      <div class="field full"><label for="itemVideoFile">Ou enviar vídeo do computador (máximo 50 MB por arquivo)</label><input id="itemVideoFile" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime"></div>
+      <div class="field full"><div id="itemVideoStatus" class="hint">Você pode usar um link ou enviar um arquivo. O arquivo será armazenado no Supabase Storage.</div></div>
+      <div class="field full"><label for="itemDescription">Sinopse / observações</label><textarea id="itemDescription" maxlength="700" placeholder="Escreva uma breve descrição..."></textarea></div>
+    </div>
+    <p class="hint">Para as capas, use o endereço direto da imagem. O trailer pode ser um link normal do YouTube ou youtu.be. Em séries, você poderá cadastrar temporadas e episódios depois de salvar.</p>
+    <div class="modal-actions"><button type="button" class="btn ghost" data-close="titleOverlay">Cancelar</button><button class="btn" type="submit">Salvar título</button></div>
+  </form>
+</div></div>
+
+<div class="overlay" id="seasonOverlay"><div class="modal">
+  <div class="modal-head"><h2 id="seasonModalHeading">Adicionar temporada</h2><button class="close" data-close="seasonOverlay">×</button></div>
+  <form id="seasonForm"><div class="form-grid">
+    <div class="field"><label for="seasonNumber">Número da temporada</label><input id="seasonNumber" type="number" min="1" max="99" required value="1"></div>
+    <div class="field"><label for="seasonName">Nome (opcional)</label><input id="seasonName" maxlength="70" placeholder="Ex.: O começo"></div>
+  </div><div class="modal-actions"><button type="button" class="btn ghost" data-close="seasonOverlay">Cancelar</button><button class="btn" type="submit">Criar temporada</button></div></form>
+</div></div>
+
+<div class="overlay" id="episodeOverlay"><div class="modal">
+  <div class="modal-head"><h2 id="episodeModalHeading">Adicionar episódio</h2><button class="close" data-close="episodeOverlay">×</button></div>
+  <form id="episodeForm"><div class="form-grid">
+    <div class="field"><label for="episodeNumber">Número do episódio</label><input id="episodeNumber" type="number" min="1" max="999" required value="1"></div>
+    <div class="field"><label for="episodeName">Nome do episódio *</label><input id="episodeName" maxlength="100" required placeholder="Ex.: O início"></div>
+    <div class="field full"><label for="episodeDescription">Resumo (opcional)</label><input id="episodeDescription" maxlength="220" placeholder="Breve descrição do episódio"></div>
+    <div class="field full"><label for="episodeVideoUrl">Link para assistir ao episódio</label><input id="episodeVideoUrl" type="url" placeholder="https://.../episodio.mp4 ou link de player"></div>
+    <div class="field full"><label for="episodeVideoFile">Ou enviar vídeo do computador (máximo 50 MB)</label><input id="episodeVideoFile" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime"></div>
+    <div class="field full"><div id="episodeVideoStatus" class="hint">Use um link ou envie um arquivo de vídeo.</div></div>
+  </div><div class="modal-actions"><button type="button" class="btn ghost" data-close="episodeOverlay">Cancelar</button><button class="btn" type="submit">Salvar episódio</button></div></form>
+</div></div>
+
+
+<div class="overlay" id="loginOverlay"><div class="modal">
+  <div class="modal-head"><h2 id="authHeading">Entrar na sua conta</h2><button class="close" data-close="loginOverlay">×</button></div>
+  <div class="tabs" style="margin-bottom:16px"><button type="button" class="tab active" id="loginMode">Entrar</button><button type="button" class="tab" id="signupMode">Criar conta</button></div>
+  <form id="loginForm">
+    <div class="form-grid">
+      <div class="field full"><label for="adminEmail">E-mail</label><input id="adminEmail" type="email" autocomplete="username" required placeholder="Seu e-mail"></div>
+      <div class="field full"><label for="adminPassword">Senha</label><input id="adminPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="Sua senha (mínimo 6 caracteres)"></div>
+    </div>
+    <p class="hint" id="authHint">Entre para acessar seu perfil e histórico.</p>
+    <div class="modal-actions"><button type="button" class="btn ghost" data-close="loginOverlay">Cancelar</button><button class="btn" id="authSubmit" type="submit">Entrar</button></div>
+  </form>
+</div></div>
+<div class="overlay" id="historyOverlay"><div class="modal">
+  <div class="modal-head"><h2>Meu histórico</h2><button class="close" data-close="historyOverlay">×</button></div>
+  <div id="historyList"><p class="hint">Carregando histórico...</p></div>
+  <div class="modal-actions"><button type="button" class="btn ghost" data-close="historyOverlay">Fechar</button></div>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+
+// 1) COLE AQUI os dados públicos do seu projeto Supabase (Project Settings > API).
+// A chave anon/publishable pode ficar no navegador; NUNCA coloque service_role aqui.
+const SUPABASE_URL = "https://hxzockrorromhurmgsvv.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_TS7lkjLMEMydbfzzHhiXIw_GLE4zUZN";
+const supabaseReady = SUPABASE_URL.startsWith("https://") &&
+  !SUPABASE_URL.includes("COLE_A_") &&
+  !SUPABASE_ANON_KEY.includes("COLE_SUA_");
+
+const db = supabaseReady
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
+
+let items = [];
+let currentId = null;
+let editingId = null;
+let seasonOwnerId = null;
+let episodeOwner = null;
+let activeFilter = "Todos";
+let currentUser = null;
+let adminUser = false;
+let authMode = "login";
+
+const $ = selector => document.querySelector(selector);
+const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+function makeId(){return crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);}
+function isAdmin(){return adminUser;}
+function notify(message){alert(message);}
+function openModal(id){$("#"+id).classList.add("show");}
+function closeModal(id){$("#"+id).classList.remove("show");}
+function goLibrary(){
+  $("#detailView").classList.remove("active");
+  $("#libraryView").classList.add("active");
+  $("#navLibrary").classList.add("active");
+  $("#navSeries").classList.remove("active");
+  currentId=null;
+}
+function updateNav(seriesOnly=false){
+  $("#navLibrary").classList.toggle("active",!seriesOnly);
+  $("#navSeries").classList.toggle("active",seriesOnly);
+}
+function updateAdminUI(){
+  $("#addBtn").hidden = !isAdmin();
+  $("#historyBtn").hidden = !currentUser;
+  $("#accountBtn").textContent = currentUser ? "Minha conta / Sair" : "Entrar / Criar conta";
+}
+async function refreshAdminRole(){
+  adminUser = false;
+  if(currentUser && db){
+    const {data,error}=await db.rpc("is_cinebox_admin");
+    if(!error) adminUser = data === true;
+  }
+  updateAdminUI();
+}
+function setAuthMode(mode){
+  authMode=mode;
+  $("#authHeading").textContent=mode==="login"?"Entrar na sua conta":"Criar sua conta";
+  $("#authSubmit").textContent=mode==="login"?"Entrar":"Criar conta";
+  $("#authHint").textContent=mode==="login"?"Entre para acessar seu perfil e histórico.":"Crie sua conta para salvar seu histórico de reprodução.";
+  $("#loginMode").classList.toggle("active",mode==="login");
+  $("#signupMode").classList.toggle("active",mode==="signup");
+}
+
+
+async function recordHistory(item, progress=0, duration=0, label=""){
+  if(!currentUser || !db || !item) return;
+  const row={user_id:currentUser.id,title_id:String(item.id),title_name:item.name,poster:item.poster||"",content_label:label||item.name,progress_seconds:Math.floor(progress||0),duration_seconds:Math.floor(duration||0),watched_at:new Date().toISOString()};
+  const {error}=await db.from("watch_history").upsert(row,{onConflict:"user_id,title_id,content_label"});
+  if(error) console.warn("Histórico não salvo:",error.message);
+}
+async function openHistory(){
+  if(!currentUser){openModal("loginOverlay");return;}
+  openModal("historyOverlay");
+  const {data,error}=await db.from("watch_history").select("*").order("watched_at",{ascending:false}).limit(100);
+  if(error){$("#historyList").innerHTML='<p class="hint">Não foi possível carregar seu histórico.</p>';return;}
+  if(!data?.length){$("#historyList").innerHTML='<div class="empty"><div class="emoji">🍿</div><h2>Seu histórico está vazio</h2><p>Os conteúdos que você assistir aparecerão aqui.</p></div>';return;}
+  $("#historyList").innerHTML=data.map(row=>`<div class="episode"><span>▶</span><div><div class="episode-title">${escapeHTML(row.title_name)}</div><div class="episode-note">${escapeHTML(row.content_label||"") } · ${new Date(row.watched_at).toLocaleString("pt-BR")}</div></div><span class="watched">${row.duration_seconds>0?Math.round(row.progress_seconds/row.duration_seconds*100)+"%": "Visto"}</span></div>`).join("");
+}
+
+async function loadItems(){
+  if(!db){
+    $("#catalog").innerHTML = `<div class="empty"><div class="emoji">⚙️</div><h2>Configure o Supabase</h2><p>Abra o arquivo index.html e preencha SUPABASE_URL e SUPABASE_ANON_KEY no começo do JavaScript. O passo a passo está no LEIA-ME.</p></div>`;
+    return;
+  }
+  const {data,error}=await db.from("titles").select("*").order("created_at",{ascending:false});
+  if(error){console.error(error);notify("Não foi possível carregar o catálogo: "+error.message);return;}
+  items=(data||[]).map(row=>({
+    id:row.id,type:row.type,name:row.name,year:row.year??"",genre:row.genre||"",
+    rating:row.rating??"",poster:row.poster||"",trailer:row.trailer||"",video_url:row.video_url||"",
+    description:row.description||"",createdAt:new Date(row.created_at).getTime(),
+    seasons:Array.isArray(row.seasons)?row.seasons:[]
+  }));
+  renderCatalog();
+  if(currentId) showDetail(currentId);
+}
+function rowFromItem(item){
+  return {
+    id:item.id,type:item.type,name:item.name,year:item.year?Number(item.year):null,
+    genre:item.genre||"",rating:item.rating===""?null:Number(item.rating),
+    poster:item.poster||"",trailer:item.trailer||"",video_url:item.video_url||"",description:item.description||"",
+    seasons:item.seasons||[]
+  };
+}
+async function saveItem(item){
+  if(!isAdmin()){notify("Somente o administrador pode alterar o catálogo.");return false;}
+  const {error}=await db.from("titles").upsert(rowFromItem(item));
+  if(error){console.error(error);notify("Erro ao salvar: "+error.message);return false;}
+  await loadItems();return true;
+}
+async function removeItem(id){
+  if(!isAdmin()){notify("Somente o administrador pode excluir títulos.");return;}
+  const {error}=await db.from("titles").delete().eq("id",id);
+  if(error){notify("Erro ao excluir: "+error.message);return;}
+  if(currentId===id)goLibrary();
+  await loadItems();
+}
+function renderCatalog(){
+  const term=$("#searchInput").value.trim().toLocaleLowerCase("pt-BR");
+  let filtered=items.filter(item=>{
+    const typeOk=activeFilter==="Todos" || item.type===activeFilter;
+    const text=[item.name,item.genre,item.year,item.description].join(" ").toLocaleLowerCase("pt-BR");
+    return typeOk && text.includes(term);
+  });
+  const sort=$("#sortSelect").value;
+  if(sort==="az") filtered.sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
+  if(sort==="year") filtered.sort((a,b)=>(b.year||0)-(a.year||0));
+  if(sort==="rating") filtered.sort((a,b)=>(b.rating||0)-(a.rating||0));
+  if(sort==="recent") filtered.sort((a,b)=>b.createdAt-a.createdAt);
+  $("#totalStat").textContent=items.length;
+  $("#moviesStat").textContent=items.filter(x=>x.type==="Filme").length;
+  $("#seriesStat").textContent=items.filter(x=>x.type==="Série").length;
+  $("#resultCount").textContent=`${filtered.length} ${filtered.length===1?"título":"títulos"}`;
+  $("#collectionHeading").textContent=activeFilter==="Todos"?"Sua coleção":activeFilter==="Filme"?"Seus filmes":"Suas séries";
+  if(!filtered.length){
+    $("#catalog").innerHTML=`<div class="empty"><div class="emoji">${items.length?"🔎":"🎬"}</div><h2>${items.length?"Nenhum resultado encontrado":"Ainda não há títulos cadastrados"}</h2><p>${items.length?"Tente outro termo ou altere o filtro.":"O catálogo será atualizado pelo administrador."}</p></div>`;
+    return;
+  }
+  $("#catalog").innerHTML=filtered.map(item=>`
+    <article class="card">
+      <div class="poster">${item.poster?`<img src="${escapeHTML(item.poster)}" alt="Capa de ${escapeHTML(item.name)}" onerror="this.style.display='none'">`:""}<div class="poster-placeholder">🎞️</div><span class="pill">${item.type==="Filme"?"🎬 FILME":"📺 SÉRIE"}</span></div>
+      <div class="card-body"><h3 title="${escapeHTML(item.name)}">${escapeHTML(item.name)}</h3><div class="meta"><span>${escapeHTML(item.year||"Ano —")} · ${escapeHTML(item.genre||"Sem gênero")}</span><span class="rating">${item.rating!==""&&item.rating!=null?"★ "+Number(item.rating).toFixed(1):""}</span></div>
+      <div class="card-actions"><button class="mini" data-open="${item.id}">Abrir página</button>${isAdmin()?`<button class="mini remove" title="Excluir" data-delete="${item.id}">🗑</button>`:""}</div></div>
+    </article>`).join("");
+  $("#catalog").querySelectorAll("[data-open]").forEach(btn=>btn.addEventListener("click",()=>showDetail(btn.dataset.open)));
+  $("#catalog").querySelectorAll("[data-delete]").forEach(btn=>btn.addEventListener("click",()=>deleteItem(btn.dataset.delete)));
+}
+function openAdd(){
+  if(!isAdmin())return;
+  editingId=null;$("#titleForm").reset();$("#itemVideoStatus").textContent="Você pode usar um link ou enviar um arquivo. O arquivo será armazenado no Supabase Storage.";$("#titleModalHeading").textContent="Adicionar à coleção";openModal("titleOverlay");$("#itemName").focus();
+}
+function deleteItem(id){
+  const item=items.find(x=>x.id===id);if(!item)return;
+  if(confirm(`Excluir "${item.name}" e todas as temporadas/episódios cadastrados?`))removeItem(id);
+}
+function editItem(id){
+  if(!isAdmin())return;
+  const item=items.find(x=>x.id===id);if(!item)return;
+  editingId=id;
+  $("#itemType").value=item.type;$("#itemName").value=item.name;$("#itemYear").value=item.year||"";
+  $("#itemGenre").value=item.genre||"";$("#itemRating").value=item.rating??"";
+  $("#itemPoster").value=item.poster||"";$("#itemTrailer").value=item.trailer||"";$("#itemVideoUrl").value=item.video_url||"";$("#itemVideoFile").value="";$("#itemVideoStatus").textContent=item.video_url?"Vídeo já cadastrado. Envie outro arquivo para substituir ou informe outro link.":"Nenhum vídeo cadastrado.";$("#itemDescription").value=item.description||"";
+  $("#titleModalHeading").textContent="Editar título";openModal("titleOverlay");
+}
+async function uploadVideo(file,folder){
+  if(!isAdmin()||!db)throw new Error("Entre como administrador primeiro.");
+  if(!file.type.startsWith("video/"))throw new Error("Selecione um arquivo de vídeo.");
+  if(file.size>50*1024*1024)throw new Error("O arquivo ultrapassa 50 MB. Use um link de vídeo ou reduza o arquivo.");
+  const safeName=file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g,"_");
+  const path=`${folder}/${Date.now()}-${safeName}`;
+  const {error}=await db.storage.from("cinebox-videos").upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type});
+  if(error)throw error;
+  const {data}=db.storage.from("cinebox-videos").getPublicUrl(path);
+  return data.publicUrl;
+}
+function playableMarkup(url,title){
+  if(!url)return `<div class="trailer-empty">Vídeo ainda não disponível.</div>`;
+  const safe=escapeHTML(url);
+  if(/\.(mp4|webm|ogg|m4v)(\?.*)?$/i.test(url))return `<div class="video-frame"><video controls playsinline preload="metadata"><source src="${safe}">Seu navegador não suporta este vídeo.</video></div>`;
+  const yt=youtubeEmbed(url);
+  if(yt)return `<div class="video-frame"><iframe src="${yt}" title="${escapeHTML(title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`;
+  if(/\.(m3u8)(\?.*)?$/i.test(url))return `<div class="trailer-empty">Este link é HLS (.m3u8). Para máxima compatibilidade, use um player/hospedagem que forneça MP4 ou um link incorporável. <a href="${safe}" target="_blank" rel="noopener">Abrir link</a></div>`;
+  return `<div class="video-frame"><iframe src="${safe}" title="${escapeHTML(title)}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`;
+}
+$("#titleForm").addEventListener("submit",async e=>{
+  e.preventDefault();if(!isAdmin())return;
+  const previous=items.find(x=>x.id===editingId);
+  const file=$("#itemVideoFile").files[0];
+  let videoUrl=$("#itemVideoUrl").value.trim()||(previous?.video_url||"");
+  if(file){try{$("#itemVideoStatus").textContent="Enviando vídeo...";videoUrl=await uploadVideo(file,`titles/${editingId||makeId()}`);}catch(err){notify("Falha no upload: "+err.message);return;}}
+  const data={id:editingId||makeId(),type:$("#itemType").value,name:$("#itemName").value.trim(),year:$("#itemYear").value,genre:$("#itemGenre").value.trim(),rating:$("#itemRating").value,poster:$("#itemPoster").value.trim(),trailer:$("#itemTrailer").value.trim(),video_url:videoUrl,description:$("#itemDescription").value.trim(),createdAt:previous?.createdAt||Date.now(),seasons:previous?.seasons||[]};
+  if(await saveItem(data)){closeModal("titleOverlay");if(currentId===data.id)showDetail(data.id);}
+});
+function youtubeEmbed(url){
+  if(!url)return "";
+  try{
+    const parsed=new URL(url);let id="";
+    if(parsed.hostname.includes("youtu.be"))id=parsed.pathname.slice(1);
+    else if(parsed.hostname.includes("youtube.com"))id=parsed.searchParams.get("v")||parsed.pathname.split("/").filter(Boolean).pop();
+    if(!/^[a-zA-Z0-9_-]{11}$/.test(id||""))return "";
+    return "https://www.youtube-nocookie.com/embed/"+id;
+  }catch{return "";}
+}
+function showDetail(id){
+  const item=items.find(x=>x.id===id);if(!item)return;
+  currentId=id;$("#libraryView").classList.remove("active");$("#detailView").classList.add("active");updateNav(false);
+  const embed=youtubeEmbed(item.trailer);
+  const seasons=Array.isArray(item.seasons)?item.seasons:[];
+  const totalEpisodes=seasons.reduce((sum,s)=>sum+(s.episodes||[]).length,0);
+  const watchedEpisodes=seasons.reduce((sum,s)=>sum+(s.episodes||[]).filter(e=>e.watched).length,0);
+  $("#detailPage").innerHTML=`
+    <div class="detail-hero"><div class="detail-cover">${item.poster?`<img src="${escapeHTML(item.poster)}" alt="Capa de ${escapeHTML(item.name)}" onerror="this.remove()">`:"🎞️"}</div>
+      <div class="detail-info"><div class="eyebrow">${escapeHTML(item.type)}</div><h1>${escapeHTML(item.name)}</h1>
+        <div class="chips"><span class="chip">${escapeHTML(item.year||"Ano não informado")}</span><span class="chip">${escapeHTML(item.genre||"Gênero não informado")}</span>${item.rating!==""&&item.rating!=null?`<span class="chip">★ ${Number(item.rating).toFixed(1)}/10</span>`:""}${item.type==="Série"?`<span class="chip">${totalEpisodes} episódios</span>`:""}</div>
+        <p>${escapeHTML(item.description||"Nenhuma sinopse cadastrada.")}</p>
+        ${isAdmin()?`<div class="detail-buttons"><button class="btn" id="detailEdit">✎ Editar informações</button><button class="btn ghost" id="detailDelete">🗑 Excluir</button></div>`:""}
+      </div>
+    </div>
+    ${item.video_url?`<section class="trailer"><h2>▶ Assistir agora</h2>${playableMarkup(item.video_url,item.name)}</section>`:""}
+    ${item.trailer?`<section class="trailer"><h2>▶ Trailer</h2>${embed?`<div class="video-frame"><iframe src="${embed}" title="Trailer de ${escapeHTML(item.name)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`:`<div class="trailer-empty">Não consegui reconhecer esse link como YouTube. <a href="${escapeHTML(item.trailer)}" target="_blank" rel="noopener">Abrir trailer</a>.</div>`}</section>`:""}
+    ${item.type==="Série"?`<section class="seasons"><div class="season-top"><div><h2>Temporadas e episódios</h2><span class="meta">${watchedEpisodes} de ${totalEpisodes} episódios cadastrados como assistidos pelo administrador</span></div>${isAdmin()?`<button class="btn small" id="addSeason">＋ Temporada</button>`:""}</div><div id="seasonList">${renderSeasons(item)}</div></section>`:""}
+  `;
+  $("#detailEdit")?.addEventListener("click",()=>editItem(id));
+  $("#detailDelete")?.addEventListener("click",()=>deleteItem(id));
+  $("#addSeason")?.addEventListener("click",()=>openSeasonForm(id));
+  $("#detailPage").querySelectorAll("[data-add-episode]").forEach(b=>b.addEventListener("click",()=>openEpisodeForm(id,b.dataset.addEpisode)));
+  $("#detailPage").querySelectorAll("[data-delete-season]").forEach(b=>b.addEventListener("click",()=>removeSeason(id,b.dataset.deleteSeason)));
+  $("#detailPage").querySelectorAll("[data-delete-episode]").forEach(b=>b.addEventListener("click",()=>removeEpisode(id,b.dataset.season,b.dataset.deleteEpisode)));
+  $("#detailPage").querySelectorAll("[data-play-episode]").forEach(b=>b.addEventListener("click",()=>playEpisode(id,b.dataset.playEpisode,b.dataset.episode)));
+}
+function renderSeasons(item){
+  const seasons=Array.isArray(item.seasons)?item.seasons:[];
+  if(!seasons.length)return '<div class="empty"><div class="emoji">📺</div><h2>Nenhuma temporada cadastrada</h2><p>As temporadas serão adicionadas pelo administrador.</p></div>';
+  return [...seasons].sort((a,b)=>a.number-b.number).map(season=>`
+    <div class="season-block"><div class="season-head"><h3>Temporada ${season.number}${season.name?" — "+escapeHTML(season.name):""} <span class="meta">(${(season.episodes||[]).length} eps.)</span></h3>${isAdmin()?`<div style="display:flex;gap:7px"><button class="btn small" data-add-episode="${season.id}">＋ Episódio</button><button class="icon-btn" title="Excluir temporada" data-delete-season="${season.id}">🗑</button></div>`:""}</div>
+      <div class="episode-list">${(season.episodes||[]).length?(season.episodes||[]).slice().sort((a,b)=>a.number-b.number).map(ep=>`<div class="episode"><span class="episode-title">${String(ep.number).padStart(2,"0")}. ${escapeHTML(ep.name)}</span><div><div class="episode-note">${escapeHTML(ep.description||"")}</div>${ep.video_url?`<button class="mini" data-play-episode="${season.id}" data-episode="${ep.id}">▶ Assistir</button>`:""}</div>${isAdmin()?`<button class="icon-btn" title="Excluir episódio" data-delete-episode="${ep.id}" data-season="${season.id}">×</button>`:""}</div>`).join(""):'<p class="hint">Nenhum episódio cadastrado ainda.</p>'}</div>
+    </div>`).join("");
+}
+async function refreshDetail(){if(currentId){await loadItems();}}
+function openSeasonForm(id){
+  if(!isAdmin())return;
+  seasonOwnerId=id;$("#seasonForm").reset();$("#seasonNumber").value=(items.find(x=>x.id===id)?.seasons.length||0)+1;openModal("seasonOverlay");
+}
+$("#seasonForm").addEventListener("submit",async e=>{
+  e.preventDefault();if(!isAdmin())return;
+  const item=items.find(x=>x.id===seasonOwnerId);if(!item)return;
+  const number=Number($("#seasonNumber").value);
+  if(item.seasons.some(s=>s.number===number)){alert("Essa temporada já existe.");return;}
+  item.seasons.push({id:makeId(),number,name:$("#seasonName").value.trim(),episodes:[]});
+  if(await saveItem(item)){closeModal("seasonOverlay");showDetail(item.id);}
+});
+function openEpisodeForm(itemId,seasonId){
+  if(!isAdmin())return;
+  episodeOwner={itemId,seasonId};$("#episodeForm").reset();$("#episodeVideoStatus").textContent="Use um link ou envie um arquivo de vídeo.";$("#episodeNumber").value=(items.find(x=>x.id===itemId)?.seasons.find(s=>s.id===seasonId)?.episodes.length||0)+1;openModal("episodeOverlay");
+}
+$("#episodeForm").addEventListener("submit",async e=>{
+  e.preventDefault();if(!isAdmin()||!episodeOwner)return;
+  const item=items.find(x=>x.id===episodeOwner.itemId),season=item?.seasons.find(s=>s.id===episodeOwner.seasonId);if(!season)return;
+  const number=Number($("#episodeNumber").value);
+  if(season.episodes.some(ep=>ep.number===number)){alert("Esse número de episódio já existe nesta temporada.");return;}
+  const file=$("#episodeVideoFile").files[0];let videoUrl=$("#episodeVideoUrl").value.trim();
+  if(file){try{$("#episodeVideoStatus").textContent="Enviando episódio...";videoUrl=await uploadVideo(file,`episodes/${item.id}/${season.id}`);}catch(err){notify("Falha no upload: "+err.message);return;}}
+  season.episodes.push({id:makeId(),number,name:$("#episodeName").value.trim(),description:$("#episodeDescription").value.trim(),video_url:videoUrl});
+  if(await saveItem(item)){closeModal("episodeOverlay");showDetail(item.id);}
+});
+function playEpisode(itemId,seasonId,episodeId){
+  const item=items.find(x=>x.id===itemId),season=item?.seasons.find(x=>x.id===seasonId),ep=season?.episodes.find(x=>x.id===episodeId);if(!ep?.video_url)return;
+  const old=$("#episodePlayerOverlay");if(old)old.remove();
+  const wrap=document.createElement("div");wrap.className="overlay show";wrap.id="episodePlayerOverlay";
+  wrap.innerHTML=`<div class="modal"><div class="modal-head"><h2>${escapeHTML(item.name)} — T${season.number}E${ep.number}: ${escapeHTML(ep.name)}</h2><button class="close" id="closeEpisodePlayer">×</button></div>${playableMarkup(ep.video_url,ep.name)}</div>`;
+  document.body.appendChild(wrap);wrap.querySelector("#closeEpisodePlayer").onclick=()=>wrap.remove();
+}
+async function removeSeason(itemId,seasonId){
+  if(!isAdmin())return;
+  const item=items.find(x=>x.id===itemId),season=item?.seasons.find(s=>s.id===seasonId);if(!season)return;
+  if(!confirm(`Excluir a temporada ${season.number} e seus episódios?`))return;
+  item.seasons=item.seasons.filter(s=>s.id!==seasonId);
+  if(await saveItem(item))showDetail(itemId);
+}
+async function removeEpisode(itemId,seasonId,episodeId){
+  if(!isAdmin())return;
+  const item=items.find(x=>x.id===itemId),season=item?.seasons.find(s=>s.id===seasonId);if(!season)return;
+  season.episodes=season.episodes.filter(ep=>ep.id!==episodeId);
+  if(await saveItem(item))showDetail(itemId);
+}
+
+$("#addBtn").addEventListener("click",openAdd);
+$("#homeBrand").addEventListener("click",goLibrary);
+$("#backBtn").addEventListener("click",goLibrary);
+$("#navLibrary").addEventListener("click",()=>{activeFilter="Todos";document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.filter==="Todos"));goLibrary();renderCatalog();});
+$("#navSeries").addEventListener("click",()=>{activeFilter="Série";document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.filter==="Série"));goLibrary();renderCatalog();updateNav(true);});
+$("#searchInput").addEventListener("input",renderCatalog);
+$("#sortSelect").addEventListener("change",renderCatalog);
+document.querySelectorAll(".tab").forEach(tab=>tab.addEventListener("click",()=>{activeFilter=tab.dataset.filter;document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t===tab));renderCatalog();}));
+document.querySelectorAll("[data-close]").forEach(btn=>btn.addEventListener("click",()=>closeModal(btn.dataset.close)));
+// Clique fora do painel não fecha os modais.
+// A tecla Esc também não fecha os modais; use X ou Cancelar.
+
+$("#accountBtn").addEventListener("click",async()=>{
+  if(!db){notify("Configure a URL e a chave pública do Supabase no início do JavaScript.");return;}
+  if(currentUser){
+    const {error}=await db.auth.signOut();
+    if(error){notify(error.message);return;}
+    currentUser=null;adminUser=false;updateAdminUI();await loadItems();return;
+  }
+  setAuthMode("login");openModal("loginOverlay");
+});
+$("#historyBtn").addEventListener("click",openHistory);
+$("#loginMode").addEventListener("click",()=>setAuthMode("login"));
+$("#signupMode").addEventListener("click",()=>setAuthMode("signup"));
+$("#loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();if(!db)return;
+  const email=$("#adminEmail").value.trim(),password=$("#adminPassword").value;
+  const result=authMode==="login"
+    ? await db.auth.signInWithPassword({email,password})
+    : await db.auth.signUp({email,password});
+  if(result.error){notify((authMode==="login"?"Não foi possível entrar: ":"Não foi possível criar a conta: ")+result.error.message);return;}
+  if(authMode==="signup" && !result.data.session){
+    notify("Conta criada! Confira seu e-mail para confirmar o cadastro e depois entre.");
+    setAuthMode("login");return;
+  }
+  currentUser=result.data.user;
+  await refreshAdminRole();
+  closeModal("loginOverlay");$("#loginForm").reset();await loadItems();
+  notify(adminUser?"Bem-vindo! Sua conta de administrador foi reconhecida.":"Login realizado. Bem-vindo ao CineBox!");
+});
+
+async function startApp(){
+  if(db){
+    const {data}=await db.auth.getSession();
+    currentUser=data.session?.user||null;
+    await refreshAdminRole();
+    db.auth.onAuthStateChange(async(_event,session)=>{
+      currentUser=session?.user||null;await refreshAdminRole();loadItems();
+    });
+  }
+  updateAdminUI();
+  await loadItems();
+}
+startApp().then(()=>{
+  if(location.hash==="#admin"){
+    if(currentUser){refreshAdminRole().then(()=>notify(adminUser?"Painel administrativo liberado.":"Esta conta não possui permissão de administrador."));}
+    else {setAuthMode("login");openModal("loginOverlay");}
+  }
+});
+
+</script>
+</body>
+</html>
